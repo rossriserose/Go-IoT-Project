@@ -12,13 +12,13 @@ import (
 	"time"
 )
 
-// 用于处理tcp转发后的数据
+// TcpMessage 用于处理tcp转发后的数据
 type TcpMessage struct {
 	Uid     string `json:"uid"`
 	Message string `json:"message"`
 }
 
-// HandlerDataStorage 函数处理从AMQP通道接收到的MQTT消息数据
+// HandlerTcpDataStorage 函数处理从AMQP通道接收到的TCP消息数据
 // 参数：
 //
 //	messages <-chan amqp.Delivery：接收AMQP消息的通道
