@@ -19,7 +19,6 @@ func main() {
 	}
 	auth(c)
 	data(c)
-
 }
 
 func data(c*coap.Conn) {
