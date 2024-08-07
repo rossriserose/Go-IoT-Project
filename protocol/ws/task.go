@@ -12,7 +12,7 @@ import (
 func SetLastOpTime(uid string) {
 
 	// 设置24小时有效时间
-	globalRedisClient.Set(context.Background(), "ws:last:"+uid, uid, 24*time.Hour)
+	globalRedisClient.Set(context.Background(), "ws:last:"+uid, time.Now().Unix(), 24*time.Hour)
 	//globalRedisClient.Set(context.Background(), "ws:last:"+uid, uid, 10*time.Second)
 
 }
@@ -56,7 +56,7 @@ func ListenerWs() {
 					og := GWsMirror[conn]
 					delete(GWs, og)
 					delete(GWsMirror, conn)
-					globalRedisClient.LRem(context.Background(), "ws_uid", 1, og)
+					globalRedisClient.LRem(context.Background(), "ws_uid:"+globalConfig.NodeInfo.Name, 1, og)
 				}
 			}
 
