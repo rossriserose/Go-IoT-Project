@@ -1,9 +1,8 @@
 node_info:
   host: 127.0.0.1
-  port: 29103
+  port: 29102
   name: mq1
   type: pre_handler # pre_handler、 waring_handler、 calc_queue、waring_delay_handler
-
 
 
 redis_config:
@@ -11,7 +10,6 @@ redis_config:
   port: 6379
   db: 10
   password: eYVX7EwVmmxKPCDmwMtyKVge8oLd2t81
-
 
 
 mq_config:
