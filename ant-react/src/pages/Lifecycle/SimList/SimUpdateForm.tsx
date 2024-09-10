@@ -5,11 +5,11 @@ import dayjs from 'dayjs';
 import React, { useEffect } from 'react';
 
 export type UpdateFormProps = {
-  onCancel: (flag?: boolean, formVals?: API.UserListItem) => void;
-  onSubmit: (values: API.UserListItem) => Promise<void>;
+  onCancel: (flag?: boolean, formVals?: API.SimListItem) => void;
+  onSubmit: (values: API.SimListItem) => Promise<void>;
   updateModalOpen: boolean;
 
-  values: API.UserListItem;
+  values: API.SimListItem;
 };
 const SimUpdateForm: React.FC<UpdateFormProps> = (props) => {
   const [form] = Form.useForm();
