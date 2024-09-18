@@ -1,6 +1,11 @@
 import { CassandraTransmitList, deviceList, mqttList } from '@/services/ant-design-pro/api';
 import { FormattedMessage } from '@@/exports';
-import { ProFormRadio, ProFormSelect, ProFormText } from '@ant-design/pro-components';
+import {
+  ProFormRadio,
+  ProFormSelect,
+  ProFormText,
+  ProFormTextArea,
+} from '@ant-design/pro-components';
 import { Form, Modal } from 'antd';
 import React, { useEffect } from 'react';
 
@@ -128,7 +133,38 @@ const CassandraTransmitBindUpdateForm: React.FC<UpdateFormProps> = (props) => {
           label={<FormattedMessage id="pages.CassandraTransmitBind.table" />}
           name="table"
         />
-        <ProFormText
+        <ProFormTextArea
+          tooltip={
+            'function main(jsonData) {\n' +
+            '    var c = []\n' +
+            '    for (var jsonDatum of jsonData) {\n' +
+            '        var time = jsonDatum.Time;\n' +
+            '        var arr = []\n' +
+            '        var timeField = {\n' +
+            '            "FieldName": "time",\n' +
+            '            "Value": time\n' +
+            '        }\n' +
+            '\t\t\n' +
+            '        arr.push(timeField)\n' +
+            '  \t\tvar idd = {\n' +
+            '            "FieldName": "id",\n' +
+            '            "Value": time\n' +
+            '        }\n' +
+            '        arr.push(idd)\n' +
+            '        for (var e of jsonDatum.DataRows) {\n' +
+            '            if (e.Name == "a") {\n' +
+            '                var aField = {\n' +
+            '                    "FieldName": "name",\n' +
+            '                    "Value": e.Value\n' +
+            '                }\n' +
+            '                arr.push(aField)\n' +
+            '            }\n' +
+            '        }\n' +
+            '        c.push(arr)\n' +
+            '    }\n' +
+            '    return c;\n' +
+            '}\n'
+          }
           key={'script'}
           label={<FormattedMessage id="pages.CassandraTransmitBind.script" />}
           name="script"
