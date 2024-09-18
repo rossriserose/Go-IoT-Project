@@ -180,6 +180,7 @@ const Admin: React.FC = () => {
         COAP: { text: 'COAP', status: 'success' },
       },
     },
+
     {
       key: 'identification_code',
       title: <FormattedMessage id="pages.signal.identification_code" />,
